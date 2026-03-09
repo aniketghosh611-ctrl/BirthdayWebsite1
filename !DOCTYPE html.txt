@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special | 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent: #ff3e8d;
+            --accent-glow: rgba(255, 62, 141, 0.3);
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Transitions --- */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 1.5s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Intro Overlay --- */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .unlock-btn {
+            padding: 15px 40px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .unlock-btn:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- Interactive Sections --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .moment-box {
+            height: 300px;
+            background: #1a1a1e;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            border: 1px dashed #333;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Hearts Particle Canvas --- */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-style: italic;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="intro-overlay">
+        <h2 style="margin-bottom: 20px; font-weight: 300;">A digital gift for you...</h2>
+        <button class="unlock-btn" onclick="unlock()">Open Message</button>
+    </div>
+
+    <main id="main-content" class="hidden">
+        <div class="container">
+            <header class="fade-in">
+                <p class="subtitle">Happy Birthday</p>
+                <h1>Name Here</h1>
+                <p style="margin-top: 20px; color: var(--text-dim);">2025 • A New Chapter Begins</p>
+            </header>
+
+            <section class="glass-card fade-in" style="animation-delay: 0.5s;">
+                <h3 style="margin-bottom: 15px; color: var(--accent);">The Message</h3>
+                <p>Today isn't just another day on the calendar. It’s a celebration of the person who makes everything a little brighter. I wanted to build something as unique as you are—a small space on the internet that belongs just to us today.</p>
+                <br>
+                <p>Thank you for being exactly who you are.</p>
+            </section>
+
+            <section class="glass-card fade-in" style="animation-delay: 1s;">
+                <h3 style="margin-bottom: 20px;">Memories & Moments</h3>
+                <div class="moments-grid">
+                    <div class="moment-box">Photo 1</div>
+                    <div class="moment-box">Photo 2</div>
+                    <div class="moment-box">Photo 3</div>
+                </div>
+            </section>
+
+            <footer>
+                <p>Made with ❤️ just for you.</p>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        // Particle System
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 62, 141, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        // Unlock Function
+        function unlock() {
+            const overlay = document.getElementById('intro-overlay');
+            const main = document.getElementById('main-content');
+            
+            overlay.style.transition = 'opacity 1s ease, visibility 1s';
+            overlay.style.opacity = '0';
+            overlay.style.visibility = 'hidden';
+            
+            main.classList.remove('hidden');
+            main.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
